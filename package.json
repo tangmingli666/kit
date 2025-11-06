@@ -1,53 +1,19 @@
 {
-	"name": "kit-monorepo",
-	"version": "0.0.1",
-	"description": "monorepo for @sveltejs/kit and friends",
-	"private": true,
-	"type": "module",
-	"scripts": {
-		"test:kit": "pnpm run --dir packages/kit test",
-		"test:cross-platform:dev": "pnpm run --dir packages/kit test:cross-platform:dev",
-		"test:cross-platform:build": "pnpm run --dir packages/kit test:cross-platform:build",
-		"test:server-side-route-resolution:dev": "pnpm run --dir packages/kit test:server-side-route-resolution:dev",
-		"test:server-side-route-resolution:build": "pnpm run --dir packages/kit test:server-side-route-resolution:build",
-		"test:svelte-async:dev": "pnpm run --dir packages/kit test:svelte-async:dev",
-		"test:svelte-async:build": "pnpm run --dir packages/kit test:svelte-async:build",
-		"test:vite-ecosystem-ci": "pnpm --dir packages/kit test",
-		"test:others": "pnpm -r --filter='./packages/*' --filter=!./packages/kit/ --workspace-concurrency=1 test",
-		"check": "pnpm -r prepublishOnly && pnpm -r check",
-		"lint": "pnpm -r lint && eslint --cache --cache-location node_modules/.eslintcache 'packages/**/*.js'",
-		"format": "pnpm -r format",
-		"precommit": "pnpm format && pnpm lint",
-		"changeset:version": "changeset version && pnpm -r generate:version && git add --all",
-		"changeset:release": "changeset publish",
-		"build": "pnpm --filter '@sveltejs/*' -r build",
-		"sync-all": "node scripts/sync-all.js"
-	},
-	"devDependencies": {
-		"@changesets/cli": "catalog:",
-		"@playwright/test": "catalog:",
-		"@sveltejs/eslint-config": "catalog:",
-		"@svitejs/changesets-changelog-github-compact": "catalog:",
-		"eslint": "catalog:",
-		"prettier": "^3.6.0",
-		"prettier-plugin-svelte": "^3.4.0",
-		"typescript-eslint": "catalog:"
-	},
-	"packageManager": "pnpm@10.20.0",
-	"engines": {
-		"pnpm": ">=9.0.0"
-	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@parcel/watcher",
-			"esbuild",
-			"netlify-cli",
-			"protobufjs",
-			"rolldown",
-			"sharp",
-			"svelte-preprocess",
-			"unix-dgram",
-			"workerd"
-		]
-	}
+  "name": "sveltekit-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sveltejs/kit": "^2.5.0",
+    "svelte": "^5.1.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^3.1.0",
+    "vite": "^5.4.0"
+  }
 }
